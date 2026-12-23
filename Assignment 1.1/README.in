@@ -1,1 +1,110 @@
+# CSA03 Data Structures — Assignment 1 (CO1)
 
+**Student Name:** P. Saketh Kumar Reddy  
+**Register Number:** 192525340  
+**Institution:** Saveetha School of Engineering, SIMATS  
+**Department:** Computer Science and Engineering  
+**Course:** CSA03 Data Structures (C Programming)  
+**Unit Covered:** Unit I — Basics, ADT, Arrays, Recursion and Performance Analysis  
+
+---
+
+## Environment Details
+* **Language Standard:** C99 (ISO/IEC 9899:1999)
+* **Compiler:** GCC
+* **Compile Flags:** `-std=c99 -Wall -Wextra`
+* **Operating System:** Windows / Linux (update to match the OS you ran it on)
+
+---
+
+## Repository File List
+
+| File | Description |
+| :--- | :--- |
+| `q1_task1.c` | Q1 Task 1: Defines `struct MealRecord`, reads records from input, and reports malformed lines with line numbers. |
+| `q1_task2.c` | Q1 Task 2: Prints aligned raw meal records (data) and computes student total bills and the highest-bill student (information). |
+| `q1_task3.c` | Q1 Task 3: Stores meal data using parallel arrays (`ids[]`, `names[][]`, `meals[]`, `qty[]`, `rate[]`) and computes student bills. |
+| `mess.txt` | Sample input file containing meal records (`id name meal qty rate`). |
+| `q1_task1_report.pdf` | Individual report for Question 1, Task 1. |
+| `q1_task2_report.pdf` | Individual report for Question 1, Task 2. |
+| `q1_task3_report.pdf` | Individual report for Question 1, Task 3. |
+
+---
+
+## How to Compile and Run
+
+### Using GCC (Local Terminal)
+Compile each program with `-std=c99 -Wall -Wextra` to ensure zero warnings:
+
+```bash
+# Task 1
+gcc -std=c99 -Wall -Wextra q1_task1.c -o q1_task1
+./q1_task1 < mess.txt
+
+# Task 2
+gcc -std=c99 -Wall -Wextra q1_task2.c -o q1_task2
+./q1_task2 < mess.txt
+
+# Task 3
+gcc -std=c99 -Wall -Wextra q1_task3.c -o q1_task3
+./q1_task3 < mess.txt
+
+
+TASK 1 OUTPUT
+
+Malformed line 11: 106 BadLineOnlyThreeFields B
+
+--- Summary (Task 1) ---
+Valid records read : 10
+Malformed lines    : 1
+
+
+
+
+TASK 2 OUTPUT
+
+Skipping malformed line 11
+
+=== Raw Meal Records (Data) ===
+ID     Name                 Meal   Qty    Rate       Amount
+-------------------------------------------------------------
+101    Aarav                B      2      45.00      90.00
+102    Priya                L      1      80.50      80.50
+101    Aarav                L      1      80.50      80.50
+103    Rohan                D      2      70.00      140.00
+102    Priya                D      1      70.00      70.00
+104    Sneha                B      1      45.00      45.00
+105    Vikram               L      2      80.50      161.00
+103    Rohan                B      1      45.00      45.00
+104    Sneha                D      2      70.00      140.00
+105    Vikram               D      1      70.00      70.00
+
+=== Student Total Bills (Information) ===
+ID     Name                 Total Bill
+----------------------------------------
+101    Aarav                170.50
+102    Priya                150.50
+103    Rohan                185.00
+104    Sneha                185.00
+105    Vikram               231.00
+
+Highest Bill Student: Vikram (ID: 105) -> 231.00
+
+
+
+
+TASK 3 OUTPUT
+
+
+Skipping malformed line 11
+
+=== Student Total Bills (Parallel Arrays Layout) ===
+ID     Name                 Total Bill
+----------------------------------------
+101    Aarav                170.50
+102    Priya                150.50
+103    Rohan                185.00
+104    Sneha                185.00
+105    Vikram               231.00
+
+Highest Bill Student: Vikram (ID: 105) -> 231.00
